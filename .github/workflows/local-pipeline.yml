@@ -1,0 +1,36 @@
+name: Local pipeline dry-run
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: local-pipeline
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Initialize and build empty or imported catalog
+        run: |
+          python app.py init
+          python app.py pipeline --site-output build/site --report-output data/private/business-report.json
+      - name: Upload generated artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tech-smart-life-draft-artifacts
+          path: |
+            build/site/
+            data/private/
+          retention-days: 7
+          if-no-files-found: warn

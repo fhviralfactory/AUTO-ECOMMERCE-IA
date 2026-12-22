@@ -1,0 +1,21 @@
+name: Commercial preparation disabled
+
+# Commercial execution is intentionally disabled: no social API, affiliate update,
+# paid service, domain, advertisement or public publication is triggered.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-only:
+    if: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commercial operations prohibited
+        run: |
+          echo "This workflow is disabled. No publication or external commercial operation is performed."
