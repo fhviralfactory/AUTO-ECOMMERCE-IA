@@ -1,0 +1,1 @@
+Placez ici les fichiers CSV vérifiés pour un pipeline local. Ces imports restent ignorés par Git; ne versionnez ni secrets ni données de compte. Le pipeline n'effectue aucune découverte web automatique.

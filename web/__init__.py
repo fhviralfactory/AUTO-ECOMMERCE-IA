@@ -1,0 +1,1 @@
+"""Static catalog website generation."""
